@@ -1,0 +1,426 @@
+{
+ "global": {
+  "tittel": "Julekalender til verdens fineste jente",
+  "undertittel": "24 små minner fra året vårt. Én ny luke hver morgen kl. 06:00.",
+  "kjaerlighet": [
+   "Jeg elsker deg jenta mi❤️",
+   "Beste elsklingen min❤️",
+   "God jul søta❤️",
+   "Klem fra gutten din❤️",
+   "Hey du nusslingen❤️",
+   "Fineste prinsessa mi❤️",
+   "Jeg er sååå sååå sååå glad i deg❤️",
+   "Verdens nydeligste jente❤️"
+  ]
+ },
+ "luker": [
+  {
+   "n": 1,
+   "tittel": "Der det hele startet",
+   "tekst": "Tenk at alt startet her. Jeg husker hvor nervøs jeg var, og hvor fort jeg glemte det da du begynte å le.",
+   "bilder": [
+    {
+     "src": "assets/modell/luke01-1.jpg",
+     "tekst": "Første date"
+    },
+    {
+     "src": "assets/modell/luke01-2.jpg",
+     "tekst": "Første bilde av oss"
+    }
+   ],
+   "brev": "",
+   "klistremerker": []
+  },
+  {
+   "n": 2,
+   "tittel": "Kaffedaten",
+   "tekst": "Den kaffedaten varte mye lenger enn planlagt. Jeg kunne pratet med deg i hundre timer til.",
+   "bilder": [
+    {
+     "src": "assets/modell/luke02-1.jpg",
+     "tekst": "Kakao og kanelboller"
+    },
+    {
+     "src": "assets/modell/luke02-2.jpg",
+     "tekst": "Du med skum på nesa"
+    }
+   ],
+   "brev": "",
+   "klistremerker": []
+  },
+  {
+   "n": 3,
+   "tittel": "Sommerferien vår",
+   "tekst": "Sol, salt vann og deg. Den beste ferien jeg har hatt, fordi du var med.",
+   "bilder": [
+    {
+     "src": "assets/modell/luke03-1.jpg",
+     "tekst": "Strandliv"
+    },
+    {
+     "src": "assets/modell/luke03-2.jpg",
+     "tekst": "Solnedgang"
+    }
+   ],
+   "brev": "",
+   "klistremerker": []
+  },
+  {
+   "n": 4,
+   "tittel": "Pepperkakebaking",
+   "tekst": "Mel overalt og pepperkaker som ble litt brent. Perfekt, med andre ord.",
+   "bilder": [
+    {
+     "src": "assets/modell/luke04-1.jpg",
+     "tekst": "Deigkaos på kjøkkenet"
+    },
+    {
+     "src": "assets/modell/luke04-2.jpg",
+     "tekst": "Mesterverket vårt"
+    }
+   ],
+   "brev": "",
+   "klistremerker": []
+  },
+  {
+   "n": 5,
+   "tittel": "Tur i skogen",
+   "tekst": "Du klaget litt på bakkene, men du var den fineste utsikten på hele turen.",
+   "bilder": [
+    {
+     "src": "assets/modell/luke05-1.jpg",
+     "tekst": "Matpakke på toppen"
+    },
+    {
+     "src": "assets/modell/luke05-2.jpg",
+     "tekst": "Utsikten (og deg)"
+    }
+   ],
+   "brev": "",
+   "klistremerker": []
+  },
+  {
+   "n": 6,
+   "tittel": "Kinokveld",
+   "tekst": "Jeg husker ikke helt hva filmen handlet om. Jeg så mest på deg.",
+   "bilder": [
+    {
+     "src": "assets/modell/luke06-1.jpg",
+     "tekst": "Popcorn-teamet"
+    },
+    {
+     "src": "assets/modell/luke06-2.jpg",
+     "tekst": "Etter filmen"
+    }
+   ],
+   "brev": "",
+   "klistremerker": []
+  },
+  {
+   "n": 7,
+   "tittel": "Fiklekveld",
+   "tekst": "Jeg elsker å se deg lage ting. Alt du tar i blir så fint.",
+   "bilder": [
+    {
+     "src": "assets/modell/luke07-1.jpg",
+     "tekst": "Du i full sving"
+    },
+    {
+     "src": "assets/modell/luke07-2.jpg",
+     "tekst": "Det ferdige kunstverket"
+    }
+   ],
+   "brev": "",
+   "klistremerker": []
+  },
+  {
+   "n": 8,
+   "tittel": "Konserten",
+   "tekst": "Høy musikk, masse folk, og du som danset som om ingen så på. Det fineste jeg vet.",
+   "bilder": [
+    {
+     "src": "assets/modell/luke08-1.jpg",
+     "tekst": "Rett før det startet"
+    },
+    {
+     "src": "assets/modell/luke08-2.jpg",
+     "tekst": "Vi sang med på alt"
+    }
+   ],
+   "brev": "",
+   "klistremerker": []
+  },
+  {
+   "n": 9,
+   "tittel": "Ferie i utlandet",
+   "tekst": "Vi gikk oss bort minst tre ganger. Det gjorde ingenting, for jeg var med deg.",
+   "bilder": [
+    {
+     "src": "assets/modell/luke09-1.jpg",
+     "tekst": "Fly-selfie"
+    },
+    {
+     "src": "assets/modell/luke09-2.jpg",
+     "tekst": "Nye gater å utforske"
+    }
+   ],
+   "brev": "",
+   "klistremerker": []
+  },
+  {
+   "n": 10,
+   "tittel": "Hjemmekos",
+   "tekst": "De helt vanlige dagene med deg er de beste dagene jeg har.",
+   "bilder": [
+    {
+     "src": "assets/modell/luke10-1.jpg",
+     "tekst": "Pledd og serie"
+    },
+    {
+     "src": "assets/modell/luke10-2.jpg",
+     "tekst": "Søndagsfrokost"
+    }
+   ],
+   "brev": "",
+   "klistremerker": []
+  },
+  {
+   "n": 11,
+   "tittel": "Bursdagen din",
+   "tekst": "Dagen verden fikk deg, var en veldig bra dag for meg også.",
+   "bilder": [
+    {
+     "src": "assets/modell/luke11-1.jpg",
+     "tekst": "Bursdagsjenta"
+    },
+    {
+     "src": "assets/modell/luke11-2.jpg",
+     "tekst": "Kaka!"
+    }
+   ],
+   "brev": "",
+   "klistremerker": []
+  },
+  {
+   "n": 12,
+   "tittel": "Halvveis til jul",
+   "tekst": "Halvveis til jul! Takk for at du gjør desember til den koseligste måneden.",
+   "bilder": [
+    {
+     "src": "assets/modell/luke12-1.jpg",
+     "tekst": "Juleshopping"
+    },
+    {
+     "src": "assets/modell/luke12-2.jpg",
+     "tekst": "Gløgg-pause"
+    }
+   ],
+   "brev": "",
+   "klistremerker": []
+  },
+  {
+   "n": 13,
+   "tittel": "Luciadagen",
+   "tekst": "Du lyser opp hver eneste dag, ikke bare 13. desember.",
+   "bilder": [
+    {
+     "src": "assets/modell/luke13-1.jpg",
+     "tekst": "Lussekatter"
+    },
+    {
+     "src": "assets/modell/luke13-2.jpg",
+     "tekst": "Levende lys"
+    }
+   ],
+   "brev": "",
+   "klistremerker": []
+  },
+  {
+   "n": 14,
+   "tittel": "Roadtripen vår",
+   "tekst": "Den beste veien er den vi kjører sammen. Også når vi kjører feil.",
+   "bilder": [
+    {
+     "src": "assets/modell/luke14-1.jpg",
+     "tekst": "Bensinstasjon-snacks"
+    },
+    {
+     "src": "assets/modell/luke14-2.jpg",
+     "tekst": "Kartleseren min"
+    }
+   ],
+   "brev": "",
+   "klistremerker": []
+  },
+  {
+   "n": 15,
+   "tittel": "Restaurantdaten",
+   "tekst": "Du var så fin den kvelden at jeg glemte å se på menyen.",
+   "bilder": [
+    {
+     "src": "assets/modell/luke15-1.jpg",
+     "tekst": "Pyntet oss"
+    },
+    {
+     "src": "assets/modell/luke15-2.jpg",
+     "tekst": "Desserten vi delte"
+    }
+   ],
+   "brev": "",
+   "klistremerker": []
+  },
+  {
+   "n": 16,
+   "tittel": "Spillkveld",
+   "tekst": "Du vinner alltid. Jeg later som jeg ikke bryr meg, men egentlig er jeg litt stolt.",
+   "bilder": [
+    {
+     "src": "assets/modell/luke16-1.jpg",
+     "tekst": "Brettspillkrigen"
+    },
+    {
+     "src": "assets/modell/luke16-2.jpg",
+     "tekst": "Vinneren (deg, som vanlig)"
+    }
+   ],
+   "brev": "",
+   "klistremerker": []
+  },
+  {
+   "n": 17,
+   "tittel": "Snødagen",
+   "tekst": "Kalde fingre og varme hjerter. Du er den søteste jeg vet i lue.",
+   "bilder": [
+    {
+     "src": "assets/modell/luke17-1.jpg",
+     "tekst": "Snøengel"
+    },
+    {
+     "src": "assets/modell/luke17-2.jpg",
+     "tekst": "Snømannprosjektet"
+    }
+   ],
+   "brev": "",
+   "klistremerker": []
+  },
+  {
+   "n": 18,
+   "tittel": "Drømmehuset",
+   "tekst": "En dag skal vi bo i et hus du har tegnet selv. Jeg gleder meg allerede.",
+   "bilder": [
+    {
+     "src": "assets/modell/luke18-1.jpg",
+     "tekst": "Inspirasjon"
+    },
+    {
+     "src": "assets/modell/luke18-2.jpg",
+     "tekst": "Skissen din"
+    }
+   ],
+   "brev": "",
+   "klistremerker": []
+  },
+  {
+   "n": 19,
+   "tittel": "Badeturen",
+   "tekst": "Du hylte da du kom ut i vannet. Jeg har aldri ledd så mye.",
+   "bilder": [
+    {
+     "src": "assets/modell/luke19-1.jpg",
+     "tekst": "Kaldt vann!"
+    },
+    {
+     "src": "assets/modell/luke19-2.jpg",
+     "tekst": "Is etterpå"
+    }
+   ],
+   "brev": "",
+   "klistremerker": []
+  },
+  {
+   "n": 20,
+   "tittel": "Morgenkos",
+   "tekst": "Du er like fin klokka sju om morgenen. Jeg lover.",
+   "bilder": [
+    {
+     "src": "assets/modell/luke20-1.jpg",
+     "tekst": "Kaffe på senga"
+    },
+    {
+     "src": "assets/modell/luke20-2.jpg",
+     "tekst": "Morgenhår"
+    }
+   ],
+   "brev": "",
+   "klistremerker": []
+  },
+  {
+   "n": 21,
+   "tittel": "Middag for to",
+   "tekst": "Vi lager god mat sammen. Og et ganske stort rot.",
+   "bilder": [
+    {
+     "src": "assets/modell/luke21-1.jpg",
+     "tekst": "Kokkene"
+    },
+    {
+     "src": "assets/modell/luke21-2.jpg",
+     "tekst": "Resultatet"
+    }
+   ],
+   "brev": "",
+   "klistremerker": []
+  },
+  {
+   "n": 22,
+   "tittel": "Julemarkedet",
+   "tekst": "Julelys, brente mandler og deg i hånda. Mer jul blir det ikke.",
+   "bilder": [
+    {
+     "src": "assets/modell/luke22-1.jpg",
+     "tekst": "Julelys overalt"
+    },
+    {
+     "src": "assets/modell/luke22-2.jpg",
+     "tekst": "Mandler og gløgg"
+    }
+   ],
+   "brev": "",
+   "klistremerker": []
+  },
+  {
+   "n": 23,
+   "tittel": "Lille julaften",
+   "tekst": "I morgen er det jul! Takk for at du er den aller beste delen av året mitt.",
+   "bilder": [
+    {
+     "src": "assets/modell/luke23-1.jpg",
+     "tekst": "Pynting av treet"
+    },
+    {
+     "src": "assets/modell/luke23-2.jpg",
+     "tekst": "Grøt og mandel"
+    }
+   ],
+   "brev": "",
+   "klistremerker": []
+  },
+  {
+   "n": 24,
+   "tittel": "God jul, elskling",
+   "tekst": "Takk for et helt fantastisk år. Jeg gleder meg til alle årene som kommer.",
+   "bilder": [
+    {
+     "src": "assets/modell/luke24-1.jpg",
+     "tekst": "Oss to"
+    },
+    {
+     "src": "assets/modell/luke24-2.jpg",
+     "tekst": "Julaften"
+    }
+   ],
+   "brev": "Kjære deg,\n\nNå er det julaften, og du har åpnet alle de 24 lukene. Jeg håper de fikk deg til å smile litt hver eneste morgen.\n\nDette året har vært fullt av fine øyeblikk, og nesten alle de fineste har vært sammen med deg. Takk for at du er så snill, så morsom og så utrolig fin.\n\nJeg gleder meg til alt vi skal finne på neste år.\n\nGod jul, elskling.\n\nKlem fra gutten din❤️",
+   "klistremerker": []
+  }
+ ]
+}

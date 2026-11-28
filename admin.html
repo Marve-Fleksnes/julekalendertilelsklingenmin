@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Julekalender – verksted</title>
+<link rel="icon" href="assets/klistremerker/saks.png">
+<style>
+@font-face { font-family: 'Mountains of Christmas'; font-weight: 700; src: url(assets/fonter/mountains-of-christmas-latin-700-normal.woff2) format('woff2'); }
+@font-face { font-family: 'Caveat'; font-weight: 700; src: url(assets/fonter/caveat-latin-700-normal.woff2) format('woff2'); }
+:root { --rod: #a3122a; --rod-mork: #6b0f1e; --gull: #e2b354; --gull-lys: #f6de9a; --krem: #fbf3e2; --blekk: #3a1a14; --gran: #1f5a3a; --linje: #e4d3b2; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.5 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; color: var(--blekk); background: #f6efe2; }
+button { font: inherit; cursor: pointer; }
+input, textarea, select { font: inherit; color: inherit; }
+.topplinje { position: sticky; top: 0; z-index: 20; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 10px 18px; color: var(--krem); background: linear-gradient(90deg, var(--rod-mork), var(--rod)); box-shadow: 0 3px 12px rgba(0,0,0,.25); }
+.topplinje h1 { margin: 0; font: 700 1.9rem/1 'Mountains of Christmas', cursive; color: var(--gull-lys); }
+.status { flex: 1; min-width: 180px; font-size: .95rem; opacity: .95; }
+.status b { color: var(--gull-lys); }
+.knapp { padding: 9px 16px; border: 2px solid var(--gull); border-radius: 999px; background: transparent; color: var(--gull-lys); font-weight: 600; }
+.knapp:hover { background: rgba(255,255,255,.1); }
+.knapp.hoved { background: var(--gull); color: var(--rod-mork); border-color: var(--gull); }
+.knapp.hoved:hover { background: var(--gull-lys); }
+.knapp:disabled { opacity: .5; cursor: default; }
+.knapp.lys { color: var(--rod); border-color: var(--rod); }
+.knapp.lys:hover { background: var(--rod); color: #fff; }
+main { max-width: 1240px; margin: 0 auto; padding: 22px 16px 80px; }
+.kort { background: #fff; border-radius: 14px; padding: 22px 24px; box-shadow: 0 2px 10px rgba(80,40,10,.1); border: 1px solid var(--linje); }
+#login { max-width: 560px; margin: 20px auto; }
+#login h2 { margin-top: 0; font: 700 2rem/1.1 'Caveat', cursive; color: var(--rod); }
+label { display: block; margin: 12px 0 4px; font-weight: 600; }
+.hjelp { display: block; font-weight: 400; font-size: .88rem; color: #7a5a40; margin-top: 2px; }
+input[type=text], input[type=password], textarea, select { width: 100%; padding: 9px 12px; border: 1.5px solid var(--linje); border-radius: 9px; background: #fffdf8; }
+input:focus, textarea:focus { outline: none; border-color: var(--rod); box-shadow: 0 0 0 3px rgba(163,18,42,.15); }
+textarea { resize: vertical; }
+.rad { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+.melding { margin-top: 14px; padding: 10px 14px; border-radius: 9px; background: #fde7ea; color: #8a0f22; display: none; white-space: pre-line; }
+.melding.vis { display: block; }
+.melding.ok { background: #e3f3e8; color: #17502e; }
+.faner { display: flex; gap: 6px; margin-bottom: 16px; flex-wrap: wrap; }
+.faner button { padding: 9px 18px; border: 0; border-radius: 999px; background: #eadcc2; color: var(--blekk); font-weight: 600; }
+.faner button.aktiv { background: var(--rod); color: #fff; }
+.oppsett { display: grid; grid-template-columns: 300px 1fr; gap: 18px; align-items: start; }
+.lukeliste { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; position: sticky; top: 74px; max-height: calc(100vh - 90px); overflow-y: auto; padding: 4px; }
+.lk { position: relative; aspect-ratio: 1; border: 2px solid transparent; border-radius: 10px; overflow: hidden; background: #ddd center/cover; padding: 0; color: #fff; text-align: left; box-shadow: 0 2px 6px rgba(0,0,0,.15); }
+.lk::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 40%, rgba(40,5,10,.8)); }
+.lk b { position: absolute; z-index: 1; left: 7px; top: 3px; font: 700 1.6rem/1 'Mountains of Christmas', cursive; color: var(--gull-lys); text-shadow: 0 2px 3px rgba(0,0,0,.6); }
+.lk span { position: absolute; z-index: 1; left: 7px; right: 6px; bottom: 5px; font-size: .74rem; line-height: 1.15; max-height: 2.3em; overflow: hidden; }
+.lk.valgt { border-color: var(--rod); box-shadow: 0 0 0 3px var(--gull); }
+.lk.endret::before { content: ''; position: absolute; z-index: 2; right: 6px; top: 6px; width: 11px; height: 11px; border-radius: 50%; background: var(--gull); box-shadow: 0 0 0 2px #fff; }
+.redigering h2 { margin: 0 0 2px; font: 700 2.2rem/1.1 'Caveat', cursive; color: var(--rod); }
+.redigering .dato { color: #7a5a40; margin-bottom: 8px; }
+.bilderad { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 12px; }
+.bildefelt { border: 2px dashed var(--linje); border-radius: 12px; padding: 10px; background: #fffdf8; transition: border-color .2s, background .2s; }
+.bildefelt.over { border-color: var(--rod); background: #fff3f3; }
+.bildefelt .forh { position: relative; aspect-ratio: 4/3; border-radius: 8px; background: #efe5d2 center/contain no-repeat; display: grid; place-items: center; color: #8a6a50; text-align: center; cursor: pointer; overflow: hidden; }
+.bildefelt .forh img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.bildefelt .verktoy { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+.bildefelt .verktoy button { padding: 6px 12px; border-radius: 8px; border: 1.5px solid var(--linje); background: #fff; }
+.bildefelt .verktoy button.hoved { background: var(--rod); border-color: var(--rod); color: #fff; }
+.storttekst { font-size: 1.1rem; }
+details { margin-top: 14px; border: 1.5px solid var(--linje); border-radius: 10px; padding: 8px 14px; background: #fffdf8; }
+summary { cursor: pointer; font-weight: 600; }
+.klistregrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(58px, 1fr)); gap: 6px; margin-top: 10px; }
+.klistregrid button { position: relative; aspect-ratio: 1; padding: 5px; border: 2px solid transparent; border-radius: 10px; background: #f3ead9; }
+.klistregrid button img { width: 100%; height: 100%; object-fit: contain; }
+.klistregrid button.pa { border-color: var(--rod); background: #fde7ea; }
+.klistregrid button.pa::after { content: '✓'; position: absolute; right: 2px; top: -2px; color: var(--rod); font-weight: 700; }
+.handlinger { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+.handlinger .knapp { color: var(--rod); border-color: var(--rod); }
+.handlinger .knapp:hover { background: var(--rod); color: #fff; }
+.sjekk { list-style: none; padding: 0; }
+.sjekk li { padding: 8px 0; border-bottom: 1px solid var(--linje); }
+#toast { position: fixed; z-index: 50; left: 50%; bottom: 24px; transform: translate(-50%, 140%); max-width: 92vw; padding: 12px 20px; border-radius: 12px; background: var(--blekk); color: #fff; box-shadow: 0 8px 24px rgba(0,0,0,.3); transition: transform .35s; white-space: pre-line; }
+#toast.vis { transform: translate(-50%, 0); }
+#fremdrift { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; background: rgba(40,5,10,.55); }
+#fremdrift[hidden] { display: none; }
+#fremdrift .kort { width: min(420px, 90vw); text-align: center; }
+.bar { height: 12px; border-radius: 999px; background: #eadcc2; overflow: hidden; margin-top: 12px; }
+.bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--rod), var(--gull)); transition: width .3s; }
+code { background: #f3ead9; padding: 1px 5px; border-radius: 4px; }
+@media (max-width: 860px) {
+  .oppsett { grid-template-columns: 1fr; }
+  .lukeliste { position: static; max-height: none; grid-template-columns: repeat(6, 1fr); }
+  .bilderad, .rad { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<header class="topplinje">
+  <h1>Julekalender · verksted</h1>
+  <div class="status" id="status">Ikke logget inn</div>
+  <button class="knapp" id="forhAlle" hidden>Forhåndsvis kalenderen</button>
+  <button class="knapp hoved" id="publiser" hidden>Publiser endringer</button>
+</header>
+
+<main>
+  <section id="login" class="kort">
+    <h2>Logg inn i verkstedet 🎄</h2>
+    <p>Alt du lagrer her blir kryptert på denne PC-en før det lastes opp. GitHub og alle andre ser bare uleselige filer.</p>
+    <form id="loginSkjema" autocomplete="off">
+      <label>Admin-passord <span class="hjelp">Må være helt likt hemmeligheten <code>ADMIN_PASSORD</code> du la inn i GitHub.</span>
+        <input type="password" id="lPw" required></label>
+      <label>Kjærestens kode <span class="hjelp">Koden hun skriver inn for å åpne kalenderen. Store/små bokstaver spiller ingen rolle.</span>
+        <input type="text" id="lKode" required></label>
+      <div class="rad">
+        <label>GitHub-brukernavn <input type="text" id="lEier" required></label>
+        <label>Repo-navn <input type="text" id="lRepo" required></label>
+      </div>
+      <label>GitHub-token <span class="hjelp">Fine-grained token med «Contents: Read and write» for dette repoet. Se LES-MEG.md.</span>
+        <input type="password" id="lToken" required></label>
+      <label style="font-weight:400"><input type="checkbox" id="lHusk" checked> Husk meg på denne PC-en (bare bruk på din egen PC)</label>
+      <div style="margin-top:16px"><button class="knapp hoved" type="submit" id="lKnapp" style="color:var(--rod-mork)">Logg inn</button></div>
+      <div class="melding" id="lMelding"></div>
+    </form>
+  </section>
+
+  <section id="app" hidden>
+    <nav class="faner">
+      <button data-fane="luker" class="aktiv">Luker</button>
+      <button data-fane="tekster">Tekster og kode</button>
+      <button data-fane="sjekk">Sjekk oppsettet</button>
+      <button id="loggUt" style="margin-left:auto;background:none;text-decoration:underline">Logg ut</button>
+    </nav>
+
+    <div id="fane-luker" class="oppsett">
+      <div class="lukeliste" id="lukeliste"></div>
+      <div class="kort redigering" id="redigering"></div>
+    </div>
+
+    <div id="fane-tekster" class="kort" hidden>
+      <label>Tittel <input type="text" id="gTittel"></label>
+      <label>Undertittel <input type="text" id="gUnder"></label>
+      <label>Hemmelige kjærlighetslapper <span class="hjelp">Én per linje. De gjemmer seg rundt på siden: bak treet, i snøen, på en gavelapp, i stjerna, bak hjertet, i lappene som popper opp og på hver lukeside.</span>
+        <textarea id="gLapper" rows="9"></textarea></label>
+      <label>Hint til koden <span class="hjelp">Vises på innloggingsskjermen hennes. OBS: Hintet er ikke kryptert, så ikke skriv selve koden her.</span>
+        <input type="text" id="gHint"></label>
+      <details>
+        <summary>Bytt kjærestens kode</summary>
+        <p>Etter at du har publisert, må hun skrive inn den nye koden én gang.</p>
+        <label>Ny kode <input type="text" id="nyKode"></label>
+        <button class="knapp lys" id="byttKode" style="margin-top:10px">Bytt kode</button>
+      </details>
+      <details>
+        <summary>Bytt admin-passord</summary>
+        <p><b>Viktig:</b> Oppdater hemmeligheten <code>ADMIN_PASSORD</code> i GitHub til det nye passordet <i>før</i> du publiserer, ellers åpner ikke lukene seg.</p>
+        <label>Nytt passord <input type="password" id="nyPw"></label>
+        <label>Nytt passord en gang til <input type="password" id="nyPw2"></label>
+        <button class="knapp lys" id="byttPw" style="margin-top:10px">Bytt passord</button>
+      </details>
+    </div>
+
+    <div id="fane-sjekk" class="kort" hidden>
+      <p>Sjekker at GitHub er satt opp riktig, og at nøklene til lukene vil virke.</p>
+      <button class="knapp lys" id="kjorSjekk">Kjør sjekk</button>
+      <ul class="sjekk" id="sjekkListe"></ul>
+    </div>
+  </section>
+</main>
+
+<div id="toast" role="status"></div>
+<div id="fremdrift" hidden><div class="kort"><b id="fTekst">Publiserer …</b><div class="bar"><i id="fBar"></i></div></div></div>
+<input type="file" id="filvelger" accept="image/*" hidden>
+
+<script src="assets/krypto.js"></script>
+<script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const API = localStorage.getItem('jk-api') || 'https://api.github.com';
+const KLISTRE = ['blomster','liljer','misteltein','tre','julekurv','saks','traadsnelle','knapper','washitape','blyant','pensel','husskisse','linjal','hus-rodt','hus-gult','hus-hvitt','hjerte','hjerte-gull','snofnugg','bjelle','kamera','kjaerlighetsbrev','julekule-rod','lys',
+  'nisse','nissefjes','radyr','snomann','snomann-rosa','snomann-gronn','pepperkakemann','pepperkakemann-rosa','pepperkakemann-gul','pepperkakehus','pepperkakehus2','pepperkake-stjerne','pepperkake-snofnugg','pepperkake-snofnugg2','pepperkake-vott','gyngehest','kristtorn','grankvist','krans',
+  'juletre','juletre-potte','juletre-rosa','julekule-sloyfe','julekule-rosa','gave-rod','gave-gul','gave-prikker','gave-turkis','sloyfe','stjerne','gullstjerne-1','sukkerstang','sukkerstang-rosa','peppermynte','karamell','slikkepinne','kakao','julekake','votter','skjerf','genser','skoyter','strompe','strompe-rosa','nisselue','reinsdyrlue','lysslynge'];
+const DAGER = ['søndag','mandag','tirsdag','onsdag','torsdag','fredag','lørdag'];
+const datoTekst = n => DAGER[new Date(Date.UTC(KAL.AAR, 11, n, 12)).getUTCDay()] + ' ' + n + '. desember';
+
+const T = { pw: '', kode: '', Sb: null, Cb: null, eier: '', repo: '', token: '', gren: 'main', global: null, hint: '', luker: [], endret: new Set(), valgt: 1, offentlig: null };
+
+/* ---------- små hjelpere ---------- */
+let toastT;
+function toast(t, ms = 3800) { const el = $('#toast'); el.textContent = t; el.classList.add('vis'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('vis'), ms); }
+function melding(t, ok) { const m = $('#lMelding'); m.textContent = t; m.classList.toggle('ok', !!ok); m.classList.add('vis'); }
+function fremdrift(tekst, andel) { const f = $('#fremdrift'); if (tekst == null) { f.hidden = true; return; } f.hidden = false; $('#fTekst').textContent = tekst; $('#fBar').style.width = Math.round((andel || 0) * 100) + '%'; }
+const utf8 = s => new TextEncoder().encode(s);
+function blobTilData(blob) { return new Promise((ok, feil) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = feil; r.readAsDataURL(blob); }); }
+
+/* ---------- GitHub ---------- */
+class GhFeil extends Error { constructor(status, tekst) { super(tekst); this.status = status; } }
+async function gh(sti, valg = {}, tillat404 = false) {
+  const r = await fetch(API + '/repos/' + T.eier + '/' + T.repo + sti, {
+    ...valg, cache: 'no-store',
+    headers: { 'Authorization': 'Bearer ' + T.token, 'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', ...(valg.body ? { 'Content-Type': 'application/json' } : {}), ...(valg.headers || {}) }
+  });
+  if (r.status === 404 && tillat404) return null;
+  if (!r.ok) {
+    let t = ''; try { t = (await r.json()).message || ''; } catch {}
+    const forklaring = r.status === 401 ? 'GitHub-tokenen er ugyldig eller utløpt.' :
+      r.status === 403 ? 'Tokenen mangler tilgang. Den trenger «Contents: Read and write» for dette repoet.' :
+      r.status === 404 ? 'Fant ikke repoet (eller tokenen har ikke tilgang til det). Sjekk brukernavn og repo-navn.' :
+      r.status === 409 ? 'Repoet er tomt. Last opp filene fra mappa først (se LES-MEG.md).' :
+      r.status === 422 ? 'GitHub avviste endringen.' : 'Noe gikk galt hos GitHub.';
+    throw new GhFeil(r.status, forklaring + (t ? ' (' + t + ')' : ''));
+  }
+  return r;
+}
+async function hentFil(sti) {
+  const r = await gh('/contents/' + sti + '?ref=' + encodeURIComponent(T.gren), { headers: { Accept: 'application/vnd.github.raw+json' } }, true);
+  return r ? new Uint8Array(await r.arrayBuffer()) : null;
+}
+async function commit(filer, melding) {
+  const ref = await (await gh('/git/ref/heads/' + T.gren)).json();
+  const forelder = ref.object.sha;
+  const forrige = await (await gh('/git/commits/' + forelder)).json();
+  const tre = []; let i = 0;
+  for (const f of filer) {
+    fremdrift('Laster opp ' + f.sti.split('/').pop() + ' …', (i++ + .2) / (filer.length + 1));
+    const blob = await (await gh('/git/blobs', { method: 'POST', body: JSON.stringify({ content: Krypto.tilB64(f.bytes), encoding: 'base64' }) })).json();
+    tre.push({ path: f.sti, mode: '100644', type: 'blob', sha: blob.sha });
+  }
+  fremdrift('Lagrer …', filer.length / (filer.length + 1));
+  const nyttTre = await (await gh('/git/trees', { method: 'POST', body: JSON.stringify({ base_tree: forrige.tree.sha, tree: tre }) })).json();
+  const ny = await (await gh('/git/commits', { method: 'POST', body: JSON.stringify({ message: melding, tree: nyttTre.sha, parents: [forelder] }) })).json();
+  await gh('/git/refs/heads/' + T.gren, { method: 'PATCH', body: JSON.stringify({ sha: ny.sha }) });
+}
+
+/* ---------- Bilder ---------- */
+async function lesBilde(fil) {
+  if (!fil || !/^image\//.test(fil.type) && !/\.(jpe?g|png|webp|gif|heic|heif|avif)$/i.test(fil.name)) throw new Error('Det der ser ikke ut som et bilde.');
+  let kilde;
+  try { kilde = await createImageBitmap(fil, { imageOrientation: 'from-image' }); }
+  catch {
+    const url = URL.createObjectURL(fil);
+    kilde = await new Promise((ok, feil) => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => feil(new Error('Klarte ikke å lese bildet. Er det et HEIC-bilde fra iPhone? Lagre det som JPG først.')); im.src = url; });
+  }
+  const w = kilde.width, h = kilde.height, s = Math.min(1, 1600 / Math.max(w, h));
+  const c = document.createElement('canvas'); c.width = Math.round(w * s); c.height = Math.round(h * s);
+  const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(kilde, 0, 0, c.width, c.height);
+  return c.toDataURL('image/jpeg', .86);
+}
+
+/* ---------- Innlogging og lasting ---------- */
+function forslagRepo() {
+  if (location.hostname.endsWith('.github.io')) {
+    $('#lEier').value = location.hostname.split('.')[0];
+    $('#lRepo').value = location.pathname.split('/').filter(Boolean)[0] || location.hostname;
+  }
+}
+async function modellLuke(n, modell) {
+  const m = JSON.parse(JSON.stringify(modell.luker[n - 1]));
+  m.bilder = await Promise.all(m.bilder.map(async b => ({ data: await blobTilData(await (await fetch(b.src)).blob()), tekst: b.tekst })));
+  return m;
+}
+async function loggInn(e) {
+  if (e) e.preventDefault();
+  const knapp = $('#lKnapp'); knapp.disabled = true; $('#lMelding').classList.remove('vis');
+  try {
+    T.pw = $('#lPw').value; T.kode = $('#lKode').value; T.eier = $('#lEier').value.trim(); T.repo = $('#lRepo').value.trim(); T.token = $('#lToken').value.trim();
+    if (T.pw.trim().length < 6) throw new Error('Admin-passordet må være minst 6 tegn.');
+    if (!T.kode.trim()) throw new Error('Skriv inn kjærestens kode.');
+    melding('Lager nøkler …', true);
+    T.Sb = await Krypto.adminNokkel(T.pw); T.Cb = await Krypto.kodeNokkel(T.kode);
+    melding('Kobler til GitHub …', true);
+    const info = await (await gh('')).json();
+    T.gren = info.default_branch || 'main';
+    if (info.permissions && info.permissions.push === false) throw new Error('Tokenen kan lese repoet, men ikke skrive. Gi den «Contents: Read and write».');
+    melding('Henter kalenderen …', true);
+    const off = await hentFil('data/offentlig.json');
+    let modell = null; const hentModell = async () => modell || (modell = await (await fetch('assets/modell/modell.json')).json());
+    T.endret.clear();
+    if (!off) {
+      const m = await hentModell();
+      T.global = m.global; T.hint = '';
+      T.luker = [];
+      for (let n = 1; n <= KAL.ANTALL; n++) { melding(`Ingen kalender publisert ennå. Lager modellinnhold (${n}/${KAL.ANTALL}) …`, true); T.luker.push(await modellLuke(n, m)); }
+      T.endret.add('global'); for (let n = 1; n <= KAL.ANTALL; n++) T.endret.add(n);
+      T.offentlig = null;
+    } else {
+      T.offentlig = JSON.parse(new TextDecoder().decode(off));
+      if (T.offentlig.fingeravtrykk && T.offentlig.fingeravtrykk !== await Krypto.fingeravtrykk(T.Sb)) throw new Error('Admin-passordet stemmer ikke med kalenderen som er publisert.');
+      const G = await Krypto.globalNokkel(T.Cb);
+      try { if (await Krypto.dekrypterTekst(G, Krypto.fraB64(T.offentlig.kodesjekk)) !== 'ok') throw 0; }
+      catch { throw new Error('Koden stemmer ikke med kalenderen som er publisert.\nHar du byttet kode? Logg inn med den gamle, og bytt under «Tekster og kode».'); }
+      T.hint = T.offentlig.hint || '';
+      const fb = await hentFil('data/felles.bin');
+      T.global = fb ? await Krypto.dekrypterJSON(G, fb) : (await hentModell()).global;
+      T.luker = new Array(KAL.ANTALL);
+      let ferdig = 0;
+      const hent = async n => {
+        const b = await hentFil(KAL.filnavn(n));
+        if (b) { const E = await Krypto.innholdsNokkel(await Krypto.lukeNokkel(T.Sb, n), T.Cb); T.luker[n - 1] = await Krypto.dekrypterJSON(E, b); }
+        else { T.luker[n - 1] = await modellLuke(n, await hentModell()); T.endret.add(n); }
+        melding(`Henter luker (${++ferdig}/${KAL.ANTALL}) …`, true);
+      };
+      const ko = Array.from({ length: KAL.ANTALL }, (_, i) => i + 1);
+      await Promise.all(Array.from({ length: 4 }, async () => { while (ko.length) await hent(ko.shift()); }));
+    }
+    T.luker.forEach((l, i) => { l.n = i + 1; l.bilder = l.bilder || []; while (l.bilder.length < 2) l.bilder.push({ data: '', tekst: '' }); l.klistremerker = l.klistremerker || []; l.brev = l.brev || ''; });
+    if ($('#lHusk').checked) localStorage.setItem('jk-admin', JSON.stringify({ pw: T.pw, kode: T.kode, eier: T.eier, repo: T.repo, token: T.token }));
+    else localStorage.removeItem('jk-admin');
+    $('#login').hidden = true; $('#app').hidden = false; $('#forhAlle').hidden = false; $('#publiser').hidden = false;
+    visListe(); velg(1); fyllTekster(); status();
+    if (!T.offentlig) toast('Velkommen! Kalenderen er fylt med modellinnhold.\nBytt ut bilder og tekster, og trykk «Publiser endringer».', 7000);
+  } catch (err) {
+    console.error(err); melding(err.message || String(err));
+  } finally { knapp.disabled = false; }
+}
+$('#loginSkjema').addEventListener('submit', loggInn);
+$('#loggUt').addEventListener('click', () => { if (T.endret.size && !confirm('Du har upubliserte endringer. Logge ut likevel?')) return; localStorage.removeItem('jk-admin'); T.endret.clear(); location.reload(); });
+
+/* ---------- Status ---------- */
+function status() {
+  const n = T.endret.size;
+  $('#status').innerHTML = `Logget inn på <b>${esc(T.eier)}/${esc(T.repo)}</b> · ` + (n ? `<b>● ${n} upubliserte endringer</b>` : '✓ Alt er publisert');
+  $('#publiser').disabled = !n;
+  document.querySelectorAll('.lk').forEach(el => el.classList.toggle('endret', T.endret.has(+el.dataset.n)));
+}
+function endret(hva) { T.endret.add(hva); status(); }
+addEventListener('beforeunload', e => { if (T.endret.size) { e.preventDefault(); e.returnValue = ''; } });
+
+/* ---------- Lukeliste ---------- */
+function visListe() {
+  $('#lukeliste').innerHTML = T.luker.map(l => `<button class="lk" data-n="${l.n}" style="background-image:url('${(l.bilder[0] && l.bilder[0].data) || ''}')"><b>${l.n}</b><span>${esc(l.tittel || '')}</span></button>`).join('');
+  document.querySelectorAll('.lk').forEach(el => el.addEventListener('click', () => velg(+el.dataset.n)));
+  status();
+}
+function oppdaterFlis(n) {
+  const l = T.luker[n - 1], el = document.querySelector(`.lk[data-n="${n}"]`); if (!el) return;
+  el.style.backgroundImage = `url('${(l.bilder[0] && l.bilder[0].data) || ''}')`; el.querySelector('span').textContent = l.tittel || '';
+}
+
+/* ---------- Redigering av én luke ---------- */
+function velg(n) {
+  T.valgt = n; const l = T.luker[n - 1];
+  document.querySelectorAll('.lk').forEach(el => el.classList.toggle('valgt', +el.dataset.n === n));
+  const auto = !l.klistremerker.length;
+  $('#redigering').innerHTML = `
+    <h2>Luke ${n}</h2><div class="dato">Åpner ${datoTekst(n)} kl. 06:00</div>
+    <label>Overskrift <input type="text" id="eTittel" value="${esc(l.tittel)}"></label>
+    <div class="bilderad">${[0, 1].map(i => `
+      <div class="bildefelt" data-i="${i}">
+        <div class="forh" title="Klikk eller slipp et bilde her">${l.bilder[i].data ? `<img src="${l.bilder[i].data}" alt="">` : `<span>📷<br>Klikk eller dra et bilde hit</span>`}</div>
+        <div class="verktoy"><button class="hoved" data-velg="${i}">Velg bilde ${i + 1}</button>${l.bilder[i].data ? `<button data-fjern="${i}">Fjern</button>` : ''}</div>
+        <label style="margin-top:8px">Tekst under bilde ${i + 1}<input type="text" data-btekst="${i}" value="${esc(l.bilder[i].tekst)}"></label>
+      </div>`).join('')}
+    </div>
+    <label>Tekst <span class="hjelp">Den store, koselige teksten under bildene.</span><textarea id="eTekst" rows="4" class="storttekst">${esc(l.tekst)}</textarea></label>
+    <details ${l.brev ? 'open' : ''}><summary>Langt brev (valgfritt, vises som en konvolutt hun kan åpne)</summary>
+      <textarea id="eBrev" rows="10" style="margin-top:8px">${esc(l.brev)}</textarea></details>
+    <details><summary>Klistremerker på denne luka: ${auto ? 'tilfeldige (automatisk)' : l.klistremerker.length + ' valgt'}</summary>
+      <p class="hjelp">Velg de du vil ha, eller ingen for å la kalenderen velge tilfeldig. De første 9 vises på mobil, opptil 14 på PC.</p>
+      <div class="klistregrid" id="klistregrid">${KLISTRE.map(k => `<button data-k="${k}" class="${l.klistremerker.includes(k) ? 'pa' : ''}" title="${k}"><img src="assets/klistremerker/${k}.png" alt="${k}" loading="lazy"></button>`).join('')}</div>
+      <button class="knapp lys" id="klistreAuto" style="margin-top:10px">Tilbake til tilfeldige</button></details>
+    <div class="handlinger"><button class="knapp" id="forhLuke">Forhåndsvis luke ${n}</button>
+      ${n > 1 ? `<button class="knapp" id="forrigeLuke">‹ Luke ${n - 1}</button>` : ''}${n < KAL.ANTALL ? `<button class="knapp" id="nesteLuke">Luke ${n + 1} ›</button>` : ''}</div>`;
+  const R = $('#redigering');
+  $('#eTittel').addEventListener('input', e => { l.tittel = e.target.value; oppdaterFlis(n); endret(n); });
+  $('#eTekst').addEventListener('input', e => { l.tekst = e.target.value; endret(n); });
+  $('#eBrev').addEventListener('input', e => { l.brev = e.target.value; endret(n); });
+  R.querySelectorAll('[data-btekst]').forEach(inp => inp.addEventListener('input', e => { l.bilder[+inp.dataset.btekst].tekst = e.target.value; endret(n); }));
+  R.querySelectorAll('[data-velg]').forEach(b => b.addEventListener('click', () => velgFil(n, +b.dataset.velg)));
+  R.querySelectorAll('.forh').forEach((f, i) => f.addEventListener('click', () => velgFil(n, i)));
+  R.querySelectorAll('[data-fjern]').forEach(b => b.addEventListener('click', () => { l.bilder[+b.dataset.fjern].data = ''; endret(n); oppdaterFlis(n); velg(n); }));
+  R.querySelectorAll('.bildefelt').forEach(f => {
+    f.addEventListener('dragover', e => { e.preventDefault(); f.classList.add('over'); });
+    f.addEventListener('dragleave', () => f.classList.remove('over'));
+    f.addEventListener('drop', e => { e.preventDefault(); f.classList.remove('over'); const fil = e.dataTransfer.files[0]; if (fil) settBilde(n, +f.dataset.i, fil); });
+  });
+  R.querySelectorAll('#klistregrid button').forEach(b => b.addEventListener('click', () => {
+    const k = b.dataset.k, i = l.klistremerker.indexOf(k);
+    if (i >= 0) l.klistremerker.splice(i, 1); else l.klistremerker.push(k);
+    b.classList.toggle('pa'); endret(n);
+    R.querySelector('details:last-of-type summary').textContent = 'Klistremerker på denne luka: ' + (l.klistremerker.length ? l.klistremerker.length + ' valgt' : 'tilfeldige (automatisk)');
+  }));
+  $('#klistreAuto').addEventListener('click', () => { l.klistremerker = []; endret(n); velg(n); });
+  $('#forhLuke').addEventListener('click', () => forhandsvis(n));
+  if ($('#forrigeLuke')) $('#forrigeLuke').addEventListener('click', () => velg(n - 1));
+  if ($('#nesteLuke')) $('#nesteLuke').addEventListener('click', () => velg(n + 1));
+}
+let filMaal = null;
+function velgFil(n, i) { filMaal = [n, i]; $('#filvelger').value = ''; $('#filvelger').click(); }
+$('#filvelger').addEventListener('change', e => { const f = e.target.files[0]; if (f && filMaal) settBilde(filMaal[0], filMaal[1], f); });
+async function settBilde(n, i, fil) {
+  try {
+    toast('Gjør klar bildet …', 1500);
+    T.luker[n - 1].bilder[i].data = await lesBilde(fil);
+    endret(n); oppdaterFlis(n); if (T.valgt === n) velg(n);
+    toast('Bilde ' + (i + 1) + ' i luke ' + n + ' er byttet. Husk å publisere!');
+  } catch (err) { toast(err.message, 6000); }
+}
+
+/* ---------- Tekster og kode ---------- */
+function fyllTekster() {
+  $('#gTittel').value = T.global.tittel || ''; $('#gUnder').value = T.global.undertittel || '';
+  $('#gLapper').value = (T.global.kjaerlighet || []).join('\n'); $('#gHint').value = T.hint || '';
+}
+$('#gTittel').addEventListener('input', e => { T.global.tittel = e.target.value; endret('global'); });
+$('#gUnder').addEventListener('input', e => { T.global.undertittel = e.target.value; endret('global'); });
+$('#gLapper').addEventListener('input', e => { T.global.kjaerlighet = e.target.value.split('\n').map(s => s.trim()).filter(Boolean); endret('global'); });
+$('#gHint').addEventListener('input', e => { T.hint = e.target.value; endret('global'); });
+function alleEndret() { T.endret.add('global'); for (let n = 1; n <= KAL.ANTALL; n++) T.endret.add(n); status(); }
+$('#byttKode').addEventListener('click', async () => {
+  const k = $('#nyKode').value; if (!k.trim()) return toast('Skriv inn en ny kode først.');
+  T.kode = k; T.Cb = await Krypto.kodeNokkel(k); alleEndret(); $('#nyKode').value = '';
+  lagreHusk(); toast('Koden er byttet. Trykk «Publiser endringer» for å ta den i bruk.', 6000);
+});
+$('#byttPw').addEventListener('click', async () => {
+  const a = $('#nyPw').value, b = $('#nyPw2').value;
+  if (a.trim().length < 6) return toast('Passordet må være minst 6 tegn.');
+  if (a !== b) return toast('Passordene er ikke like.');
+  if (!confirm('Har du allerede oppdatert ADMIN_PASSORD i GitHub til det nye passordet?\n\nHvis ikke: gjør det først, ellers åpner ikke lukene seg.')) return;
+  T.pw = a; T.Sb = await Krypto.adminNokkel(a); alleEndret(); $('#nyPw').value = $('#nyPw2').value = '';
+  lagreHusk(); toast('Passordet er byttet. Trykk «Publiser endringer».', 6000);
+});
+function lagreHusk() { if (localStorage.getItem('jk-admin')) localStorage.setItem('jk-admin', JSON.stringify({ pw: T.pw, kode: T.kode, eier: T.eier, repo: T.repo, token: T.token })); }
+
+/* ---------- Faner ---------- */
+document.querySelectorAll('.faner [data-fane]').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.faner [data-fane]').forEach(x => x.classList.toggle('aktiv', x === b));
+  ['luker', 'tekster', 'sjekk'].forEach(f => $('#fane-' + f).hidden = f !== b.dataset.fane);
+}));
+
+/* ---------- Publisering ---------- */
+$('#publiser').addEventListener('click', async () => {
+  if (!T.endret.size) return;
+  const tomme = T.luker.filter(l => !l.bilder.some(b => b.data)).map(l => l.n);
+  if (tomme.length && !confirm('Disse lukene har ingen bilder: ' + tomme.join(', ') + '.\nPublisere likevel?')) return;
+  try {
+    fremdrift('Krypterer …', 0);
+    const G = await Krypto.globalNokkel(T.Cb);
+    const filer = [];
+    T.offentlig = { v: 1, hint: T.hint || '', kodesjekk: Krypto.tilB64(await Krypto.krypterTekst(G, 'ok')), fingeravtrykk: await Krypto.fingeravtrykk(T.Sb), oppdatert: new Date().toISOString() };
+    filer.push({ sti: 'data/offentlig.json', bytes: utf8(JSON.stringify(T.offentlig, null, 1)) });
+    filer.push({ sti: 'data/felles.bin', bytes: await Krypto.krypterJSON(G, T.global) });
+    const luker = [...T.endret].filter(x => typeof x === 'number').sort((a, b) => a - b);
+    for (const n of luker) {
+      const E = await Krypto.innholdsNokkel(await Krypto.lukeNokkel(T.Sb, n), T.Cb);
+      const l = T.luker[n - 1];
+      const ren = { n, tittel: l.tittel || '', tekst: l.tekst || '', brev: l.brev || '', klistremerker: l.klistremerker || [], bilder: l.bilder.filter(b => b.data).map(b => ({ data: b.data, tekst: b.tekst || '' })) };
+      filer.push({ sti: KAL.filnavn(n), bytes: await Krypto.krypterJSON(E, ren) });
+    }
+    await commit(filer, '🎄 Oppdater julekalender' + (luker.length ? ' (luke ' + (luker.length > 6 ? luker.length + ' stk' : luker.join(', ')) + ')' : ''));
+    T.endret.clear(); status(); fremdrift(null);
+    toast('Publisert! 🎉 Siden er oppdatert om 1–2 minutter.', 6000);
+  } catch (err) {
+    console.error(err); fremdrift(null); toast('Publiseringen feilet: ' + (err.message || err), 9000);
+  }
+});
+
+/* ---------- Forhåndsvisning ---------- */
+let forhOppdrag = null, forhVindu = null;
+function forhandsvis(n) {
+  const tid = n ? KAL.apner(n) + 60e3 : Math.max(Date.now(), KAL.apner(1) + 60e3);
+  forhOppdrag = { type: 'jk-data', global: T.global, luker: T.luker, tid, apne: n || null };
+  forhVindu = window.open('index.html?forhandsvisning', 'jk-forhandsvisning');
+  if (!forhVindu) toast('Nettleseren blokkerte forhåndsvisningen. Tillat popup-vinduer for denne siden.');
+}
+addEventListener('message', e => {
+  if (e.origin !== location.origin || !e.data || e.data.type !== 'jk-klar' || !forhOppdrag) return;
+  e.source.postMessage(forhOppdrag, location.origin);
+});
+$('#forhAlle').addEventListener('click', () => forhandsvis(0));
+
+/* ---------- Sjekk oppsettet ---------- */
+$('#kjorSjekk').addEventListener('click', async () => {
+  const ul = $('#sjekkListe'); ul.innerHTML = '';
+  const li = (ok, t) => { ul.insertAdjacentHTML('beforeend', `<li>${ok === true ? '✅' : ok === false ? '❌' : 'ℹ️'} ${t}</li>`); };
+  try { const info = await (await gh('')).json(); li(true, `GitHub-tokenen virker, og har tilgang til <b>${esc(info.full_name)}</b> (gren: ${esc(T.gren)}).`); }
+  catch (e) { li(false, esc(e.message)); return; }
+  const fa = await Krypto.fingeravtrykk(T.Sb);
+  const nettsted = location.hostname.endsWith('.github.io') ? new URL('.', location.href).href : `https://${T.eier}.github.io/${T.repo}/`;
+  li(null, `Kalenderen ligger på <a href="${esc(nettsted)}" target="_blank">${esc(nettsted)}</a> (det er denne lenken du gir henne).`);
+  try {
+    const r = await fetch(nettsted + 'nokler.json?t=' + Date.now(), { cache: 'no-store' });
+    if (!r.ok) throw new Error('status ' + r.status);
+    const j = await r.json();
+    if (!j.fingeravtrykk) li(false, 'GitHub fant ikke hemmeligheten <code>ADMIN_PASSORD</code>. Legg den inn under Settings → Secrets and variables → Actions, og kjør workflowen på nytt.');
+    else if (j.fingeravtrykk !== fa) li(false, 'Hemmeligheten <code>ADMIN_PASSORD</code> i GitHub er <b>ikke</b> lik admin-passordet ditt. Rett den opp, ellers åpner ikke lukene seg.');
+    else li(true, 'Hemmeligheten <code>ADMIN_PASSORD</code> i GitHub stemmer med admin-passordet ditt.');
+    const antall = Object.keys(j.nokler || {}).length;
+    li(null, `Nøkler som er sluppet ut nå: ${antall ? Object.keys(j.nokler).join(', ') : 'ingen ennå (første kommer 1. desember rett før kl. 06:00)'}. Sist oppdatert ${new Date(j.generert).toLocaleString('no-NO')}.`);
+  } catch (e) { li(false, `Fant ikke <code>nokler.json</code> på nettsiden. Er GitHub Pages slått på med kilde «GitHub Actions», og har workflowen kjørt? (${esc(e.message)})`); }
+  if (!T.offentlig) li(false, 'Kalenderen er ikke publisert ennå. Trykk «Publiser endringer».');
+  else li(true, `Sist publisert ${new Date(T.offentlig.oppdatert).toLocaleString('no-NO')}.`);
+});
+
+/* ---------- Oppstart ---------- */
+forslagRepo();
+try {
+  const h = JSON.parse(localStorage.getItem('jk-admin') || 'null');
+  if (h) { $('#lPw').value = h.pw; $('#lKode').value = h.kode; $('#lEier').value = h.eier; $('#lRepo').value = h.repo; $('#lToken').value = h.token; loggInn(); }
+} catch {}
+})();
+</script>
+</body>
+</html>

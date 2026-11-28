@@ -1,0 +1,51 @@
+# Bygger og publiserer julekalenderen på GitHub Pages.
+# Kjører når du publiserer fra admin (push), og automatisk hver morgen i desember
+# for å legge ut dagens luke-nøkkel rett før kl. 06:00 norsk tid.
+name: Publiser julekalender
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+  schedule:
+    # Tidene er i UTC. 04:07–04:52 UTC = 05:07–05:52 norsk tid.
+    - cron: '7,22,37,52 4 1-24 12 *'
+    # Reserve-kjøringer i tilfelle GitHub er treg en morgen
+    - cron: '7,37 5 1-24 12 *'
+    - cron: '7 6,8,11,15,19 1-24 12 *'
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publiser:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Hent filene
+        uses: actions/checkout@v5
+
+      - name: Lag dagens luke-nøkler
+        env:
+          ADMIN_PASSORD: ${{ secrets.ADMIN_PASSORD }}
+        run: node verktoy/lag-nokler.mjs nokler.json
+
+      - name: Klargjør Pages
+        uses: actions/configure-pages@v5
+
+      - name: Pakk nettsiden
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: .
+
+      - name: Publiser
+        id: deployment
+        uses: actions/deploy-pages@v5

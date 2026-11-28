@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#7d0d20">
+<title>Julekalender 🎄</title>
+<link rel="icon" href="assets/klistremerker/hjerte.png">
+<link rel="apple-touch-icon" href="assets/klistremerker/julekurv.png">
+<link rel="preload" href="assets/fonter/mountains-of-christmas-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/kalender.css">
+</head>
+<body>
+<div id="forhbar"></div>
+
+<div id="side">
+  <header class="topp">
+    <div class="girlander" id="girlander" aria-hidden="true"></div>
+    <div class="skilt">
+      <img class="misteltein" src="assets/klistremerker/misteltein.png" alt="">
+      <button class="titt-hjerte" id="tittHjerte" aria-label="Et lite hjerte"><img src="assets/klistremerker/hjerte.png" alt=""></button>
+      <h1 id="tittel">Julekalender</h1>
+      <p class="under" id="undertittel">&nbsp;</p>
+      <p class="nedtelling" id="nedtellingBoks"><span aria-hidden="true">⏰</span> <b id="nedtelling">…</b></p>
+    </div>
+  </header>
+
+  <div class="scene-ramme">
+    <main class="scene" id="scene" aria-label="Julekalenderens luker"></main>
+  </div>
+
+  <footer class="bunn">
+    Laget med kjærlighet, bare til deg ❤️
+    <small>Klistremerker: blant annet fra Freepik og andre gratis klistremerkeark</small>
+  </footer>
+</div>
+
+<div id="overlay" aria-hidden="true">
+  <div class="ov-bak"></div>
+  <button class="lukk" id="lukk" aria-label="Lukk luka">✕</button>
+  <div class="ov-rull" id="ovRull"></div>
+</div>
+
+<div id="lysboks"><img alt=""></div>
+
+<div id="kodeskjerm" role="dialog" aria-modal="true" aria-labelledby="kodeTittel">
+  <form class="lapp-kort" id="kodeKort" autocomplete="off">
+    <img class="klistre-kort" src="assets/klistremerker/sloyfe.png" style="left:-30px;top:-20px;transform:rotate(-18deg)" alt="">
+    <img class="klistre-kort" src="assets/klistremerker/kristtorn.png" style="right:-28px;bottom:-24px;transform:rotate(12deg)" alt="">
+    <h2 id="kodeTittel">Bare for deg</h2>
+    <p>Skriv inn den hemmelige koden for å åpne julekalenderen din.</p>
+    <p class="hint" id="kodeHint"></p>
+    <input id="kodeInput" type="password" inputmode="text" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Hemmelig kode" placeholder="Hemmelig kode">
+    <div class="feil" id="kodeFeil" role="alert"></div>
+    <button class="knapp" type="submit" id="kodeKnapp">Lås opp</button>
+  </form>
+</div>
+
+<div id="ikkeklar" role="dialog" aria-modal="true">
+  <div class="lapp-kort">
+    <h2>Pakkes inn …</h2>
+    <p>Julekalenderen din blir pakket inn akkurat nå. Kom tilbake litt senere! 🎁</p>
+  </div>
+</div>
+
+<div id="boble" role="status" aria-live="polite"></div>
+<button id="popplapp" aria-live="polite"></button>
+<button id="lydknapp" aria-label="Lyd av/på">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4c-5 0-7 4-7 9v5l-3 4h20l-3-4v-5c0-5-2-9-7-9z" fill="#f6de9a"/><circle cx="16" cy="25" r="3" fill="#f6de9a"/><path d="M16 4c-1.5-2 1.5-2 0 0" stroke="#f6de9a" stroke-width="2"/><path class="strek" d="M5 5l22 22" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>
+</button>
+
+<canvas id="sno"></canvas>
+<canvas id="konfetti"></canvas>
+
+<script src="assets/krypto.js"></script>
+<script src="assets/kalender.js"></script>
+</body>
+</html>
