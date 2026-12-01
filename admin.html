@@ -205,9 +205,21 @@ async function gh(sti, valg = {}, tillat404 = false) {
   }
   return r;
 }
+// Henter filer via Git-blobs (base64). Ikke via «raw», for GitHub tror av og til at en kryptert fil
+// er tekst og gjør den om til UTF-8, og da kan den ikke låses opp lenger.
+let treKart = null;
 async function hentFil(sti) {
-  const r = await gh('/contents/' + sti + '?ref=' + encodeURIComponent(T.gren), { headers: { Accept: 'application/vnd.github.raw+json' } }, true);
-  return r ? new Uint8Array(await r.arrayBuffer()) : null;
+  if (!treKart) {
+    const tre = await (await gh('/git/trees/' + encodeURIComponent(T.gren) + '?recursive=1')).json();
+    treKart = new Map((tre.tree || []).filter(e => e.type === 'blob').map(e => [e.path, e.sha]));
+  }
+  const sha = treKart.get(sti); if (!sha) return null;
+  const blob = await (await gh('/git/blobs/' + sha)).json();
+  return Krypto.fraB64(String(blob.content || '').replace(/\s/g, ''));
+}
+async function lasOpp(nokkel, bytes, sti) {
+  try { return await Krypto.dekrypterJSON(nokkel, bytes); }
+  catch (e) { throw new Error('Klarte ikke å låse opp ' + sti + '.\nPassordet og koden stemmer, men fila ser ut til å være skadet. Ta et skjermbilde av denne meldingen.'); }
 }
 async function commit(filer, melding) {
   const ref = await (await gh('/git/ref/heads/' + T.gren)).json();
@@ -261,7 +273,7 @@ async function loggInn(e) {
     if (!T.kode.trim()) throw new Error('Skriv inn kjærestens kode.');
     melding('Lager nøkler …', true);
     T.Sb = await Krypto.adminNokkel(T.pw); T.Cb = await Krypto.kodeNokkel(T.kode);
-    melding('Kobler til GitHub …', true);
+    melding('Kobler til GitHub …', true); treKart = null;
     const info = await (await gh('')).json();
     T.gren = info.default_branch || 'main';
     if (info.permissions && info.permissions.push === false) throw new Error('Tokenen kan lese repoet, men ikke skrive. Gi den «Contents: Read and write».');
@@ -284,12 +296,12 @@ async function loggInn(e) {
       catch { throw new Error('Koden stemmer ikke med kalenderen som er publisert.\nHar du byttet kode? Logg inn med den gamle, og bytt under «Tekster og kode».'); }
       T.hint = T.offentlig.hint || '';
       const fb = await hentFil('data/felles.bin');
-      T.global = fb ? await Krypto.dekrypterJSON(G, fb) : (await hentModell()).global;
+      T.global = fb ? await lasOpp(G, fb, 'data/felles.bin') : (await hentModell()).global;
       T.luker = new Array(KAL.ANTALL);
       let ferdig = 0;
       const hent = async n => {
         const b = await hentFil(KAL.filnavn(n));
-        if (b) { const E = await Krypto.innholdsNokkel(await Krypto.lukeNokkel(T.Sb, n), T.Cb); T.luker[n - 1] = await Krypto.dekrypterJSON(E, b); }
+        if (b) { const E = await Krypto.innholdsNokkel(await Krypto.lukeNokkel(T.Sb, n), T.Cb); T.luker[n - 1] = await lasOpp(E, b, KAL.filnavn(n)); }
         else { T.luker[n - 1] = await modellLuke(n, await hentModell()); T.endret.add(n); }
         melding(`Henter luker (${++ferdig}/${KAL.ANTALL}) …`, true);
       };
