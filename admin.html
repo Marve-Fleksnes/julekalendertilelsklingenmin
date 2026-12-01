@@ -491,7 +491,12 @@ $('#kjorSjekk').addEventListener('click', async () => {
     else if (j.fingeravtrykk !== fa) li(false, 'Hemmeligheten <code>ADMIN_PASSORD</code> i GitHub er <b>ikke</b> lik admin-passordet ditt. Rett den opp, ellers åpner ikke lukene seg.');
     else li(true, 'Hemmeligheten <code>ADMIN_PASSORD</code> i GitHub stemmer med admin-passordet ditt.');
     const antall = Object.keys(j.nokler || {}).length;
-    li(null, `Nøkler som er sluppet ut nå: ${antall ? Object.keys(j.nokler).join(', ') : 'ingen ennå (første kommer 1. desember rett før kl. 06:00)'}. Sist oppdatert ${new Date(j.generert).toLocaleString('no-NO')}.`);
+    li(null, `Nøkler som er sluppet ut nå: ${antall ? Object.keys(j.nokler).join(', ') : 'ingen fra morgenjobben (helt i orden – tidslåsen åpner lukene uansett)'}. Sist oppdatert ${new Date(j.generert).toLocaleString('no-NO')}.`);
+    try {
+      const t = await (await fetch(nettsted + 'tidslas.json?t=' + Date.now(), { cache: 'no-store' })).json();
+      const n = Object.keys(t.chiffer || {}).length;
+      li(n === KAL.ANTALL, n === KAL.ANTALL ? 'Tidslåsen er på plass for alle ' + n + ' luker. De åpner kl. 06:00 av seg selv, uten at GitHub må kjøre noe om morgenen.' : 'Tidslåsen mangler luker (' + n + ' av ' + KAL.ANTALL + '). Kjør workflowen på nytt.');
+    } catch { li(false, 'Fant ikke <code>tidslas.json</code>. Kjør workflowen på nytt (Actions → Run workflow).'); }
   } catch (e) { li(false, `Fant ikke <code>nokler.json</code> på nettsiden. Er GitHub Pages slått på med kilde «GitHub Actions», og har workflowen kjørt? (${esc(e.message)})`); }
   if (!T.offentlig) li(false, 'Kalenderen er ikke publisert ennå. Trykk «Publiser endringer».');
   else li(true, `Sist publisert ${new Date(T.offentlig.oppdatert).toLocaleString('no-NO')}.`);

@@ -59,13 +59,16 @@ Kalenderen kjører gratis på GitHub Pages. Alle bilder og tekster krypteres på
 ## Slik virker låsen
 
 - Hver luke krypteres med sin egen nøkkel **og** koden hennes.
-- GitHub-jobben kjører hver morgen 1.–24. desember mellom 05:07 og 05:52 (pluss reserve-kjøringer) og legger ut nøkkelen for dagens luke. Før det finnes nøkkelen rett og slett ikke på nettet.
-- Siden bruker **GitHubs klokke**, ikke mobilen hennes, så luka åpner kl. 06:00 uansett hva klokka på telefonen står på.
+- Nøkkelen til hver luke er i tillegg **tidslåst med drand**. drand er et offentlig «tidsfyr» drevet av League of Entropy (Cloudflare, universiteter m.fl.), som publiserer en ny signatur hvert 3. sekund. Luke-nøkkelen kan bare låses opp med signaturen for kl. 06:00 den dagen, og den finnes ikke før klokka faktisk er 06:00. Ingen kan åpne luka tidligere, uansett klokke eller kodekunnskaper.
+- Tidslåsen (`tidslas.json`) lages på nytt hver gang du publiserer. Etter det trengs **ingen GitHub-jobb om morgenen**: mobilen hennes henter drand-signaturen selv kl. 06:00.
+- GitHub-jobbens morgenkjøringer er nå bare en ekstra reserve. De kan godt bli forsinket eller droppet.
+- Siden bruker **GitHubs klokke**, ikke mobilen hennes, til nedtellingen.
 - Det kreves 4 trykk for å åpne en luke. Gamle luker kan åpnes når som helst.
 
 ## Hvis noe går galt
 
-- **Luka viser ⏳ etter kl. 06:00:** GitHub-jobben er forsinket. Gå til *Actions* → *Publiser julekalender* → *Run workflow* (går fint fra mobilen).
+- **Luka viser ⏳ etter kl. 06:00:** Mobilen får ikke kontakt med drand (prøver fire servere, hvert 5. sekund). Sjekk nettet, og last siden på nytt. Nødløsning: *Actions* → *Publiser julekalender* → *Run workflow* legger ut dagens nøkkel direkte.
+- **Kjør «Sjekk oppsettet» i admin** etter hver publisering. Den viser om tidslåsen er på plass for alle 24 luker.
 - **«Sjekk oppsettet» sier at hemmeligheten ikke stemmer:** oppdater `ADMIN_PASSORD` i GitHub og kjør jobben på nytt.
 - **Hun har glemt koden:** si den til henne, eller bytt den under *Tekster og kode* og publiser.
 - **Tokenen er utløpt:** lag en ny og logg inn på nytt i admin.

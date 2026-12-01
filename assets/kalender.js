@@ -318,6 +318,36 @@ async function hentNokler() {
 }
 const harNokkel = n => FORH || !!nokler[n];
 
+/* Tidslås (drand): låser opp dagens nøkkel selv om GitHub-jobben ikke har kjørt */
+let tidslas = null, bibLovnad = null;
+const tlStatus = new Map();
+async function hentTidslas() {
+  if (FORH) return;
+  try { const r = await fetch('tidslas.json?t=' + Date.now(), { cache: 'no-store' }); if (r.ok) tidslas = await r.json(); } catch {}
+}
+function lastBib() {
+  if (window.Tidslas) return Promise.resolve();
+  if (!bibLovnad) bibLovnad = new Promise((ok, feil) => { const s = document.createElement('script'); s.src = 'assets/tidslas.js'; s.onload = ok; s.onerror = () => { bibLovnad = null; feil(new Error('tidslas.js')); }; document.head.appendChild(s); });
+  return bibLovnad;
+}
+function provTidslas(n, naa) {
+  if (FORH || nokler[n] || !tidslas || !tidslas.chiffer || !tidslas.chiffer[n]) return;
+  const st = tlStatus.get(n);
+  if (st && (st.holder || (!naa && Date.now() < st.neste))) return;
+  tlStatus.set(n, { holder: true });
+  (async () => {
+    try {
+      await lastBib();
+      const K = await window.Tidslas.lasOpp(tidslas.chiffer[n], Tid.avvik);
+      nokler[n] = Krypto.tilB64(K); tlStatus.delete(n);
+      sisteTilstand[n] = null; oppdater();
+    } catch (e) {
+      console.warn('Tidslås luke ' + n + ':', e && e.message);
+      tlStatus.set(n, { holder: false, neste: Date.now() + 5000 });
+    }
+  })();
+}
+
 function hentInnhold(n) {
   if (!innhold.has(n)) {
     const p = (async () => {
@@ -348,6 +378,7 @@ function oppdater() {
   const t = Tid.naa(), idag = osloDag(t), apnede = LS.apnede();
   for (let n = 1; n <= KAL.ANTALL; n++) {
     const el = lukeEl[n]; if (!el) continue;
+    if (global && !FORH && t >= KAL.apner(n) && !nokler[n]) provTidslas(n);
     const s = (global || FORH) ? tilstand(n) : 'laast';
     const nokkel = s + (n === idag ? 'i' : '');
     if (sisteTilstand[n] === nokkel) continue;
@@ -403,7 +434,7 @@ function trykkLuke(n, el) {
     el.classList.remove('nei'); void el.offsetWidth; el.classList.add('nei'); Lyd.laast();
     visBoble(el, laastTekst(n), 3200); return;
   }
-  if (s === 'venter') { visBoble(el, 'Luka pakkes inn akkurat nå 🎁 Prøv igjen om et par minutter!', 3500); hentNokler().then(oppdater); return; }
+  if (s === 'venter') { visBoble(el, 'Luka låses opp akkurat nå ✨ Vent et lite øyeblikk …', 3000); provTidslas(n, true); hentNokler().then(oppdater); return; }
   if (s === 'apnet') { Lyd.glitter(); Konfetti.gnister(...senter(el), 20); aapneVisning(n, el, false); return; }
   hentInnhold(n).catch(() => {});
   const k = (teller.get(n) || 0) + 1; teller.set(n, k);
@@ -597,7 +628,7 @@ async function start() {
     if (!r.ok) throw new Error('ingen data');
     offentlig = await r.json();
   } catch { $('#ikkeklar').classList.add('vis'); $('#nedtelling').textContent = 'Kommer snart …'; return; }
-  await hentNokler();
+  await Promise.all([hentNokler(), hentTidslas()]);
   if (offentlig.hint) $('#kodeHint').textContent = 'Hint: ' + offentlig.hint;
   const lagret = LS.hent('kode');
   C = lagret ? Krypto.fraB64(lagret) : null;
